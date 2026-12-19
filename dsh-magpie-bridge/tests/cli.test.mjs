@@ -100,7 +100,7 @@ test('import-dsh --dry-run 不写盘；真导入新建 plugin-auth.json（0600�
   assert.equal(real.code, 0, real.stderr)
   const authFile = path.join(cfg, 'plugin-auth.json')
   assert.equal(fs.existsSync(authFile), true)
-  assert.equal(fs.statSync(authFile).mode & 0o777, 0o600)
+  if (process.platform !== 'win32') assert.equal(fs.statSync(authFile).mode & 0o777, 0o600) // Windows 不保留 POSIX 权限位
   const all = JSON.parse(fs.readFileSync(authFile, 'utf8'))
   assert.deepEqual(Object.keys(all), ['monkeycode-dsh', 'monkeycode-dsh-intl'])
   assert.equal(all['monkeycode-dsh'].type, 'oauth')
@@ -210,7 +210,7 @@ test('export-dsh 明文 → verify 通过；默认文件名 dsh-codearts-backup-
   assert.equal(j.exported.length, 2)
   const base = path.basename(j.out)
   assert.match(base, /^dsh-codearts-backup-\d{8}-\d{6}\.json$/)
-  assert.equal(fs.statSync(j.out).mode & 0o777, 0o600)
+  if (process.platform !== 'win32') assert.equal(fs.statSync(j.out).mode & 0o777, 0o600) // Windows 不保留 POSIX 权限位
 
   const payload = JSON.parse(fs.readFileSync(j.out, 'utf8'))
   assert.doesNotThrow(() => assertBackupPayload(payload))

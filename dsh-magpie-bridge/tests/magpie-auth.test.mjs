@@ -53,7 +53,7 @@ test('writeAuthFile：写 .bak、0600 权限、末尾换行、保留中文（不
   const dir = tmpDir()
   const file = path.join(dir, 'plugin-auth.json')
   writeAuthFile(file, { a: { type: 'api', key: 'k1', note: '中文' } })
-  assert.equal(fs.statSync(file).mode & 0o777, 0o600)
+  if (process.platform !== 'win32') assert.equal(fs.statSync(file).mode & 0o777, 0o600) // Windows 不保留 POSIX 权限位
   assert.equal(fs.readFileSync(file, 'utf8').includes('中文'), true)
   assert.ok(fs.readFileSync(file, 'utf8').endsWith('\n'))
   assert.equal(fs.existsSync(`${file}.bak`), false)
