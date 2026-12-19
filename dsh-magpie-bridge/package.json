@@ -1,0 +1,29 @@
+{
+  "name": "dsh-magpie-bridge",
+  "version": "0.1.0",
+  "description": "DSH（dsh-providers-hub）账号备份 ↔ Magpie plugin-auth.json 双向转换小工具：MonkeyCode 国内站 / 国际站，明文与加密备份（PBKDF2 + AES-256-GCM）都支持。",
+  "type": "module",
+  "bin": {
+    "dsh-magpie-bridge": "./bin/dsh-magpie-bridge.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-providers-hub",
+    "jet-hub",
+    "magpie",
+    "monkeycode",
+    "backup",
+    "cli"
+  ]
+}
