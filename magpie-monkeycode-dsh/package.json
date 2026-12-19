@@ -1,0 +1,37 @@
+{
+  "name": "magpie-monkeycode-dsh",
+  "version": "0.1.0",
+  "description": "MonkeyCode 国内站 / 国际站（DSH 兼容）：网关 HMAC 签名、每日额度 / 积分、签到，并可直接导入 dsh-providers-hub 的明文账号备份。",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "opencode-plugin",
+    "opencode-auth",
+    "provider",
+    "monkeycode",
+    "monkeycode-ai",
+    "dsh",
+    "dsh-providers-hub",
+    "anthropic"
+  ],
+  "magpie": {
+    "name": "MonkeyCode（DSH 兼容）",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMWUxYjRiIi8+PHBhdGggZD0iTTI0IDkyVjM2aDE0bDI2IDMyIDI2LTMyaDE0djU2SDkwVjYwTDY0IDkwIDM4IDYwdjMyeiIgZmlsbD0iI2ZiYmYyNCIvPjxjaXJjbGUgY3g9IjEwNCIgY3k9IjI0IiByPSIxMCIgZmlsbD0iIzIyZDNlZSIvPjwvc3ZnPg==",
+    "maxConcurrency": 4
+  }
+}
